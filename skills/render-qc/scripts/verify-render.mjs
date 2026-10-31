@@ -9,7 +9,7 @@ import { parseArgs, emit, log, run, probe, round, FFMPEG, parseSize } from './_l
 
 const PROFILES = {
   shorts: { size: '1080x1920', fps: 30, minDuration: 1, maxDuration: 180 },
-  reels: { size: '1080x1920', fps: 30, minDuration: 1, maxDuration: 90 },
+  reels: { size: '1080x1920', fps: 30, minDuration: 1, maxDuration: 180 },
   tiktok: { size: '1080x1920', fps: 30, minDuration: 1, maxDuration: 600 },
   square: { size: '1080x1080', fps: 30, minDuration: 1, maxDuration: 600 },
   landscape: { size: '1920x1080', fps: 30, minDuration: 1, maxDuration: 43200 },

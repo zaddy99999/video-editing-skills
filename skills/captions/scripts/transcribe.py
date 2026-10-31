@@ -21,12 +21,13 @@ CONTRACT = {
     "inputs": {
         "--input": {"type": "string", "required": True, "description": "Audio or video file"},
         "--out": {"type": "string", "required": False, "description": "Output JSON (default: edit/<name>.words.json beside input)"},
-        "--model": {"type": "string", "default": "small", "description": "tiny|base|small|medium|large-v3 (.en variants for English) or a local CTranslate2 model dir"},
+        "--model": {"type": "string", "default": "small", "description": "tiny|base|small|medium|large-v3|large-v3-turbo (.en variants for English; large-v3-turbo is the best default on a GPU) or a local CTranslate2 model dir"},
         "--language": {"type": "string", "default": None, "description": "Language code, e.g. en (default: auto-detect)"},
         "--device": {"type": "string", "default": "auto", "description": "auto|cpu|cuda"},
         "--compute-type": {"type": "string", "default": "int8", "description": "int8 (CPU) | float16 (GPU) | ..."},
         "--beam-size": {"type": "number", "default": 5, "description": "Beam size"},
         "--vad": {"type": "boolean", "default": True, "description": "Silero VAD filter to skip silence (--no-vad to disable)"},
+        "--initial-prompt": {"type": "string", "default": None, "description": "Short list of names/jargon to spell right, e.g. \"Nvidia, OpenAI\" (keep it short; long prompts make whisper skip text)"},
         "--force": {"type": "boolean", "default": False, "description": "Re-transcribe even if --out exists (transcripts are cached)"},
     },
     "outputs": ["words.json {ok, model, language, duration, words[{word,start,end,prob}], segments[{start,end,text}]}"],
@@ -52,6 +53,7 @@ def main():
     p.add_argument("--compute-type", default="int8")
     p.add_argument("--beam-size", type=int, default=5)
     p.add_argument("--vad", action=argparse.BooleanOptionalAction, default=True)
+    p.add_argument("--initial-prompt", default=None)
     p.add_argument("--force", action="store_true")
     a = p.parse_args()
 
@@ -80,7 +82,8 @@ def main():
 
     try:
         segments, info = model.transcribe(a.input, language=a.language, beam_size=a.beam_size,
-                                          word_timestamps=True, vad_filter=a.vad)
+                                          word_timestamps=True, vad_filter=a.vad,
+                                          initial_prompt=a.initial_prompt)
         words, segs = [], []
         for s in segments:
             segs.append({"start": round(s.start, 3), "end": round(s.end, 3), "text": s.text.strip()})
