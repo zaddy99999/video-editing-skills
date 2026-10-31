@@ -51,3 +51,12 @@ Profiles: `shorts`, `reels`, `tiktok` (1080x1920), `square` (1080x1080),
 Whether the hook is true for the clip, whether the clip ends at a satisfying
 moment, whether text overlaps something important, whether the content is
 allowed to be posted. That is what the proof sheet and the approval step are for.
+
+Human checklist before `--approved`:
+
+- First 2 seconds open on the hook line or real content, not setup.
+- Hook text is true for the clip and readable on a phone.
+- Captions are spelled right (names especially) and clear of the hook plate and platform buttons.
+- The clip ends on the payoff or loops cleanly; no fade-out or "so yeah" ending.
+- The source is credited and the user is allowed to post it.
+- Realistic AI visuals or cloned voices get the platform's AI label at upload.

@@ -22,6 +22,7 @@ Scripts are in `scripts/`:
    ```bash
    pip install faster-whisper            # once
    python3 scripts/transcribe.py --input clip.mp4 --out edit/clip.words.json --model small --language en
+   # GPU: --model large-v3-turbo --compute-type float16; names/jargon: --initial-prompt "Nvidia, OpenAI"
    ```
    The first run downloads the model from Hugging Face. If that is blocked the
    script exits with code 4 and a JSON `fix` message instead of a traceback; it
@@ -46,10 +47,20 @@ Scripts are in `scripts/`:
   `node scripts/snap-to-words.mjs --words edit/clip.words.json --markers edit/cuts.json --out edit/cuts.json`
 - Captions go on last: after cuts, overlays and color. If you trim the clip after
   transcribing, pass `--offset -<seconds trimmed>` to `make-captions.mjs`.
-- 1 to 3 words per chunk for shorts (`maxWords`, `maxChars`). Chunks break on punctuation and on pauses.
-- Keep captions out of the bottom ~15% (platform UI) and away from the hook plate: tune `captions.marginV`.
+- 1 to 3 words per chunk for shorts (`maxWords`, `maxChars`), one line on screen. Chunks break on punctuation and on pauses.
+- Keep captions out of the bottom ~25% (platform buttons and post caption) and away from the hook plate: tune `captions.marginV` (the default 520 px on 1920 sits just above that zone).
+- Long-form (16:9) YouTube: upload the SRT as a caption track instead of burning it in; burn in only emphasis words.
 - Transcripts are cached: re-run with `--force` only when the audio changed.
-- Spot-check words against the audio; whisper can mishear names and jargon. Fix `words.json` by hand if needed.
+- Spot-check words against the audio; whisper can mishear names and jargon. Fix `words.json` by hand if needed. A misspelled name looks amateur.
+
+## Finding clips in a long talk
+
+For podcasts, interviews and streams, export the SRT and let an LLM shortlist
+moments (20-45 s, standalone, opens on a hook line, ends on the payoff). Ask
+for SRT segment numbers plus the exact first and last lines, never free-typed
+timestamps: LLMs invent times. Look the segments up in `words.json`, then run
+`snap-to-words.mjs` before `auto-cut/split.mjs`. Show the shortlist to the user
+before cutting.
 
 ## Without ffmpeg libass
 

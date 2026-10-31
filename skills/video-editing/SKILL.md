@@ -46,6 +46,29 @@ publishing. Ask when the goal is unclear; otherwise state the plan and go.
 9. **Approval is human.** Never pass `--approved` or `--allow-public` unless the user said so in this conversation.
 10. **Secrets stay out of git and out of logs.** OAuth clients and tokens live in env vars or gitignored files; never print them.
 11. **Prefer re-running a script with different flags over hand-writing ffmpeg.** Every script answers `--help` and `--help --json`.
+12. **Only edit what the user may post.** Clips of other creators need permission (creator invite, clipping campaign or written OK) and an on-screen or caption credit. Lightly edited reposts get suppressed by every platform's originality rules: every clip gets its own hook, captions and cuts.
+
+## Delivery spec
+
+What a finished short should be (`render-qc --profile shorts` checks most of it):
+
+| Setting | Short form | Long form (YouTube) |
+|---|---|---|
+| Size | 1080x1920 | 1920x1080 (or 2560x1440 / 3840x2160) |
+| Frame rate | same as source (set `canvas.fps` and `verify-render --fps` to match) | same as source |
+| Video | H.264, yuv420p, MP4 with `+faststart` | same |
+| Audio | AAC 48 kHz, -14 LUFS, true peak under -1.5 dBTP | same |
+| Length | 20-45 s default, 60-90 s only if every second holds (QC limits: `shorts`/`reels` 180 s, `tiktok` 600 s) | 8-20 min typical |
+
+Each script re-encodes at CRF 18, so keep the chain short and always start
+from the original, not from an earlier export.
+
+## Scope
+
+These skills cover short-form editing and QC. Moment-finding prompts, posting
+cadence, analytics, long-form structure (chapters, thumbnails, end screens)
+are editorial work for the user; the agent can draft them but should not
+invent results.
 
 ## Setup check
 

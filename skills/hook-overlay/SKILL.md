@@ -38,10 +38,12 @@ Scripts are in `scripts/`. Needs `npm install` once at the repo root (sharp).
 
 ## Rules
 
-- Max 2 lines, never 3. Long hooks get a smaller font, not another line.
-- Keep the plate in the top safe zone: about 150 px from the top on 1080x1920, about 70% of the width, clear of platform UI (bottom ~25% is covered by captions/buttons on Shorts/TikTok/Reels).
+- 3 to 8 words, readable in about 1 second. Max 2 lines, never 3. Long hooks get a smaller font, not another line.
+- Timing: on talking clips show the plate for the first 2-4 s (`--end 3 --fade 0.2`) so it does not cover the speaker all clip long. On screen recordings and POV clips the plate can stay for the whole clip (the default).
+- Keep the plate in the top safe zone: about 150 px from the top on 1080x1920, about 70% of the width, clear of platform UI: the top tabs, the right-edge buttons and the bottom ~25% (captions/buttons on Shorts/TikTok/Reels). Check the top edge on the proof sheet; move the plate down with `--plate-top` if a platform's tabs cover it.
 - Emoji are stripped from on-video text (plain fonts render them as boxes). Keep emoji in titles, not plates.
-- A hook must be true for the clip. A conditional claim ("I finally hit the rare one") only goes on a clip that shows it.
+- A hook must be true for the clip. A conditional claim ("I finally hit the rare one") only goes on a clip that shows it. Nothing the clip does not deliver.
+- Patterns that work: bold claim, number/stakes, curiosity gap, direct callout ("If you edit videos, stop doing this"), conflict.
 - Rotate several safe hooks across a batch instead of one hook everywhere.
 - Captions come after the hook render; make sure they do not overlap the plate.
 - Do not commit commercial fonts. Use system fonts or OFL fonts (Inter, Anton, Montserrat, ...).
@@ -51,5 +53,8 @@ Scripts are in `scripts/`. Needs `npm install` once at the repo root (sharp).
 `--size 1080x1080` (square), `--fit contain` (letterbox instead of crop),
 `--plate-top` / `--plate-width` (geometry overrides), `--lines 1|2`,
 `--start/--end` (time window), `--weight heavy|bold|normal`.
+The output frame rate comes from `canvas.fps` in the brand pack (30 in the
+example). Set it to the source frame rate (e.g. 60 for gameplay) rather than
+converting 60 fps footage to 30.
 Set `plate.image` in the brand file to use your own plate artwork PNG
 instead of the default rounded rectangle.

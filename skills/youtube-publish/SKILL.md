@@ -54,6 +54,8 @@ Relative `file` paths resolve against the jobs file's folder.
 - The ledger (`.youtube-upload-ledger.json`) is the source of truth for what was posted. It is saved after every single upload. Do not delete it to "retry"; use `--force-duplicate` only if the user really wants a second copy.
 - Quota: a project gets 10,000 units/day by default and one upload has historically cost 1,600 units (about 6 uploads/day). `--max-uploads` (default 6) stops a run before it burns the quota; `--units-per-upload` adjusts the estimate if Google changes the cost. On `quotaExceeded` the run stops and the remaining jobs can be re-run tomorrow (the ledger skips the done ones).
 - Titles: no placeholders (TODO, untitled, `{{...}}`), max 100 characters, no `<` or `>`. Tags total max 500 characters. The lint enforces this.
+- Write titles for the feed, not the lint: Shorts under ~40 characters with the keyword first (the feed truncates early), long videos under ~60. Put the hook and main keyword in the first two description lines.
+- Settings the API upload does not cover; tell the user to set them in YouTube Studio: "Altered or synthetic content" for realistic AI visuals or voices, "Paid promotion" for sponsored or campaign clips, and a Short's "Related video" link to the full video.
 - Unverified API projects may force uploads to private until Google audits the app; tell the user if every upload comes back private.
 
 ## Verify
